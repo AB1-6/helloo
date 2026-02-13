@@ -1,0 +1,3 @@
+@echo off
+echo Opening Valentine's webpage...
+start index.html

@@ -9,6 +9,7 @@ const balloon = document.getElementById("balloon");
 const giftText = document.getElementById("giftText");
 const page = document.querySelector(".page");
 const card = document.querySelector(".card");
+const bgMusic = document.getElementById("bgMusic");
 
 const yesMessage =
   "From now on i want you to be my valentine for the rest of my life,you make my life so special and i have rally enjoyed every jokes and fights that we had,i want this for the rest of my life,i want to spend it with you angel,\"I LOVE YOU SOOO MUCH\".";
@@ -83,6 +84,7 @@ function startSlideshow() {
 }
 
 yesBtn.addEventListener("click", () => {
+  bgMusic.play().catch(err => console.log("Audio play failed:", err));
   showMessage(yesMessage);
   makeHearts(24);
   yesBtn.animate(
@@ -117,3 +119,6 @@ noBtn.addEventListener("click", () => {
 });
 
 makeHearts(18);
+
+// Play background music from the beginning
+bgMusic.play().catch(err => console.log("Audio autoplay blocked:", err));
