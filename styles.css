@@ -19,6 +19,7 @@ body {
   background: #ffe8ef;
   color: var(--text);
   min-height: 100vh;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff5da2" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
 }
 
 .page {
@@ -38,6 +39,8 @@ body {
   max-width: 520px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(4px);
+  position: relative;
+  min-height: 400px;
 }
 
 .card.is-hidden {
@@ -75,15 +78,30 @@ h1 {
 }
 
 .btn-yes {
-  background: #27c06b;
+  background: linear-gradient(135deg, #27c06b, #1fa855);
   color: white;
-  box-shadow: 0 10px 18px rgba(39, 192, 107, 0.3);
+  box-shadow: 0 10px 18px rgba(39, 192, 107, 0.3), 0 0 20px rgba(39, 192, 107, 0.2);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 10px 18px rgba(39, 192, 107, 0.3), 0 0 20px rgba(39, 192, 107, 0.2);
+  }
+  50% {
+    box-shadow: 0 10px 18px rgba(39, 192, 107, 0.5), 0 0 30px rgba(39, 192, 107, 0.4);
+  }
 }
 
 .btn-no {
-  background: #f05454;
+  background: linear-gradient(135deg, #f05454, #d43f3f);
   color: white;
   box-shadow: 0 10px 18px rgba(240, 84, 84, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s;
+}
+
+.btn-no:hover {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
 }
 
 .btn:hover {
@@ -96,6 +114,7 @@ h1 {
   font-weight: 600;
   color: #444;
   min-height: 28px;
+  line-height: 1.6;
 }
 
 .hearts {
@@ -126,6 +145,13 @@ h1 {
   object-fit: cover;
   border-radius: 14px;
   box-shadow: 0 8px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.2);
 }
 
 .gallery.is-hidden {
@@ -286,4 +312,152 @@ h1 {
   to {
     transform: translateY(-120vh) rotate(45deg);
   }
+}
+
+/* Confetti and Fireworks Canvas */
+#confettiCanvas,
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+#fireworksCanvas {
+  z-index: 999;
+  background: transparent;
+}
+
+/* Volume Control */
+.volume-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 10px 15px;
+  border-radius: 50px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.volume-btn {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.volume-btn:hover {
+  transform: scale(1.1);
+}
+
+.volume-slider {
+  width: 100px;
+  height: 6px;
+  border-radius: 5px;
+  outline: none;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, var(--pink) 0%, var(--pink) 70%, #ddd 70%, #ddd 100%);
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--deep-pink);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 45, 132, 0.4);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--deep-pink);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(255, 45, 132, 0.4);
+}
+
+@media (max-width: 640px) {
+  .volume-control {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+  }
+  
+  .volume-slider {
+    width: 80px;
+  }
+}
+
+/* Loading Animation */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffe8ef 0%, #ffc9de 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.5s ease;
+}
+
+.loader.fade-out {
+  opacity: 0;
+}
+
+.loader-heart {
+  animation: heartBeat 1.2s ease-in-out infinite;
+}
+
+.heart-icon {
+  font-size: 80px;
+  filter: drop-shadow(0 10px 20px rgba(255, 45, 132, 0.3));
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.15);
+  }
+}
+
+.loader-text {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--deep-pink);
+  font-family: "Fredoka", sans-serif;
+}
+
+/* No button positioning */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  min-height: 50px;
+}
+
+.btn-no {
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }

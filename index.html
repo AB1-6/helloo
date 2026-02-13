@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="loader" id="loader">
+      <div class="loader-heart">
+        <div class="heart-icon">💖</div>
+      </div>
+      <p class="loader-text">Loading love...</p>
+    </div>
+
     <main class="page">
       <section class="card">
         <h1>Angel pookiee will you be my valentine pleaseee</h1>
@@ -49,6 +56,13 @@
     </main>
 
     <div class="hearts" aria-hidden="true"></div>
+    <canvas id="confettiCanvas"></canvas>
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <div class="volume-control">
+      <button id="volumeBtn" class="volume-btn" title="Toggle Mute">🔊</button>
+      <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+    </div>
 
     <audio id="bgMusic" loop>
       <source src="blue (instrumental) - yung kai.mp3" type="audio/mpeg">
